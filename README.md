@@ -30,7 +30,7 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 
 ## INSTALL
 
-1. Download `the-archivist.bin` from the repository.
+1. Download [`the-archivist.bin`](https://github.com/jhockman/the-archivist/raw/main/the-archivist.bin) from the repository.
 2. Put Versio into DFU mode (see the NE Versio firmware wizard for instructions).
 3. Load the `.bin` using either the NE Versio firmware wizard on the [NE Versio page](https://noiseengineering.us/pages/world-of-versio/) or the [Electrosmith Daisy Bootloader page](https://flash.daisy.audio/).
 
@@ -279,12 +279,10 @@ On entry to **SETTINGS**, LEDs indicates the firmware version.
 | VERSION | LED DISPLAY | MANUAL |
 |---|---|---|
 | v1.2 (current) | 🔴🔴🔴⚫ | [v1.2 Manual][manual-v1.2] |
-| v1.1 | 🔴🔴⚫⚫ | [v1.1 Manual][manual-v1.1] |
-| v1.0 | 🔴⚫⚫⚫ | [v1.0 Manual][manual-v1.0] |
+| v1.1 | 🔴🔴⚫⚫ | |
+| v1.0 | 🔴⚫⚫⚫ | |
 
 [manual-v1.2]: https://github.com/jhockman/the-archivist/
-[manual-v1.1]: https://github.com/jhockman/the-archivist/tree/v1.1
-[manual-v1.0]: https://github.com/jhockman/the-archivist/tree/v1.0
 
 Adjusting any knob overtakes the firmware indicator, and LEDs indicate the following:
 
