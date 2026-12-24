@@ -279,8 +279,6 @@ On entry to **SETTINGS**, LEDs indicates the firmware version.
 | VERSION | LED DISPLAY | MANUAL |
 |---|---|---|
 | v1.2 (current) | 🔴🔴🔴⚫ | [v1.2 Manual][manual-v1.2] |
-| v1.1 | 🔴🔴⚫⚫ | |
-| v1.0 | 🔴⚫⚫⚫ | |
 
 [manual-v1.2]: https://github.com/jhockman/the-archivist/
 
