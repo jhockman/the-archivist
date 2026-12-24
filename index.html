@@ -38,6 +38,9 @@ h1{font:700 1em/1.02 Cinzel,Georgia,serif;color:var(--bone);letter-spacing:.05em
 #intro blockquote{margin:0 0 1.2em;padding:0 0 0 1.1em;border-left:2px solid var(--range);font-size:17px}
 .hero{padding-block:clamp(24px,3vw,44px);border-top:1px solid var(--rule);margin-top:18px}
 .qs{font:700 clamp(24px,3vw,32px)/1.15 Cinzel,Georgia,serif;color:var(--bone);letter-spacing:.05em;margin:0 0 .8em;padding-bottom:.35em;border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 16px)}
+.news p{margin:0 0 1em;font-size:18px;color:var(--bone)}
+.news .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:920px;margin:0}
+.news .shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
 .grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .panelbox{position:sticky;top:calc(var(--bar) + 12px)}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -85,7 +88,7 @@ main.band{padding-block:8px 72px;border-top:1px solid var(--rule)}
 footer.band{padding-block:28px 40px;border-top:1px solid var(--rule);font:500 13px/1.5 "Geist Mono",ui-monospace,monospace;color:var(--mute)}
 @media(max-width:1180px){.dl{margin-left:0}}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.panelbox{position:static;max-width:460px}}
-@media(max-width:600px){#doc table{font-size:13px}#doc th,#doc td{padding:8px 8px}.row{grid-template-columns:60px minmax(0,1fr)}}
+@media(max-width:600px){.news .shots{grid-template-columns:minmax(0,1fr);max-width:460px}#doc table{font-size:13px}#doc th,#doc td{padding:8px 8px}.row{grid-template-columns:60px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -97,6 +100,11 @@ footer.band{padding-block:28px 40px;border-top:1px solid var(--rule);font:500 13
   <img class="flood" id="flood" alt="The Flood Tablet" hidden>
   <div id="intro"></div>
 </div></header>
+
+<section class="band" id="newsband" hidden><div class="in hero news">
+  <h2 class="qs" id="news">NEWS</h2>
+  <div id="news-body"></div>
+</div></section>
 
 <section class="band"><div class="in hero">
   <h2 class="qs" id="quick-start">QUICK START</h2>
@@ -273,12 +281,20 @@ function render(raw) {
   draw();
   const cur = MD.match(/^\|\s*(v[\d.]+)\s*\(current\)/m);
   document.getElementById('dlv').textContent = cur ? cur[1] : '';
-  const cut = MD.search(/^## MANUAL/m);
-  const intro = cut > 0 ? MD.slice(0, cut).replace(/\n---\s*$/, '') : '';
-  const body = cut >= 0 ? MD.slice(cut) : MD;
+  const nw = MD.match(/(?:^---[ \t]*\n)?^## NEWS[^\n]*\n([\s\S]*?)(?=^---[ \t]*$|^## |(?![\s\S]))/m);
+  const md = nw ? MD.slice(0, nw.index) + MD.slice(nw.index + nw[0].length) : MD;
+  if (nw) {
+    const nb = document.getElementById('news-body');
+    nb.innerHTML = marked.parse(nw[1].trim(), {headerIds: false, mangle: false});
+    nb.querySelectorAll('p').forEach(p => { if (p.querySelector('img') && !p.textContent.trim()) p.className = 'shots'; });
+    document.getElementById('newsband').hidden = false;
+  }
+  const cut = md.search(/^## MANUAL/m);
+  const intro = cut > 0 ? md.slice(0, cut).replace(/\n---\s*$/, '') : '';
+  const body = cut >= 0 ? md.slice(cut) : md;
   document.getElementById('intro').innerHTML = marked.parse(intro, {headerIds: false, mangle: false});
   doc.innerHTML = marked.parse(body, {headerIds: false, mangle: false});
-  const seen = {'quick-start': 1}, nav = ['<a href="#quick-start">QUICK START</a>'];
+  const seen = {'quick-start': 1, news: 1}, nav = (nw ? ['<a href="#news">NEWS</a>'] : []).concat('<a href="#quick-start">QUICK START</a>');
   doc.querySelectorAll('h1,h2,h3,h4').forEach(h => {
     const t = h.textContent.trim(), a = t.toLowerCase().replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-');
     const n = seen[a] || 0; seen[a] = n + 1; h.id = n ? a + '-' + n : a;

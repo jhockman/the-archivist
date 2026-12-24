@@ -13,6 +13,16 @@ As an agent of retention and recollection, **The Archivist** is a compact perfor
 Each mode has a specialised sampling engine constructed from tuned misuse of various technologies from its era, resulting in unique aesthetic colouration across memory recall. **GRAINS** is inspired by 1980s/1990s digital codecs for decimation, bit reduction, and efficient storage (DPCM with residual *μ*-law companding and slope overload), with parameterisation over a granular engine and storage qualities. **TAPE** recreates analogue properties of reel-to-reel and cassette media, with the afforded manipulations—emulating various recording (EQ, noise), playback (saturation, wow/flutter, head tracking errors), splicing (looping) and effects processing (tape echo, pitch modulation). Both modes encourage a departure from the present by navigating retention strata to excavate old memories, which find expression through degradation that antiquated mediums impart. 
 
 ---
+## NEWS
+
+The Archivist VST coming soon!
+
+<p align="left">
+  <img src="images/the-archivist-grains.png" width="345" height="383" alt="The Archivist VST: GRAINS">
+  <img src="images/the-archivist-tape.png" width="345" height="385" alt="The Archivist VST: TAPE">
+</p>
+
+---
 ## MANUAL
 
 *Video manual to follow; hardware panel imminent...*
