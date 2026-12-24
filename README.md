@@ -42,10 +42,6 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 
 ## OPERATION
 
-<img width="250" alt="versio-controls-1indexed" src="https://github.com/user-attachments/assets/1378ab6c-2909-412b-ab18-8e3bc8c66897" />
-
-*Figure 2:* Panel layout with abbreviations used below (e.g., **K1–7**: knobs, **SW1–2**: switches).
-
 ### SWITCHES
 SW1 = Top (A/B/C); SW2 = Bottom (X/Y/Z).
 
@@ -61,24 +57,24 @@ Parameter values are stored upon toggling **SW1** control pages and recalled on 
 ### INPUTS AND OUTPUTS
 | IN/OUT | DESCRIPTION |
 |---|---|
-| **L-IN** | Mono input.|
-| **R-IN** | Trigger or gate to automate capture.|
+| **L-IN** | Mono input (left input in **GRAINS**).|
+| **R-IN** | **GRAINS**: right input. **TAPE**: trigger or gate to automate capture.|
 | **L/R-OUT** | Stereo output; spread controlled through **SETTINGS K2**.|
 
-While captured, monitor follows L-input so disengaging capture and re-enabling captures input (not module output).
+While captured, monitor follows the input so disengaging capture and re-enabling captures input (not module output).
 
 ### FSU BUTTON
 
 | GESTURE | MODE | DESCRIPTION |
 |---|---|---|
-| **Tap** | **SW1=A/C** | Capture. |
-| **Hold 3sec** | **SW1=B** | Enter/exit **SETTINGS** page.|
-| **Hold 3–5sec and release** | **SW1=A/C** | Undo: return to the previous capture (when uncaptured, to the last capture).|
-| **Hold 5sec and release** | **SW1=A/C**| Clears retention in **TAPE** or **GRAINS**.|
+| **Tap** | **SW1=A/B/C** | Capture. |
+| **Hold + K6** | **SW1=A/B/C** | Position: read position behind now (CW=now, CCW=furthest back).|
+| **Hold + K2** | **SW1=A/B/C** | Noise (**TAPE**): tape hiss and modulation noise (CCW=off, CW=full).|
+| **Hold 10sec** | **SW1=A/B/C** | Enter **SETTINGS** page.|
 
-**FSU Button** operation is equivalent in both modes. Captures are cleared upon mode switch or entering **SETTINGS**.
+**FSU Button** operation is equivalent in both modes, except **Hold + K2** (**TAPE** only). With a clock at the **FSU CV INPUT**, **TAPE** captures on the next beat. Captures are cleared upon mode switch or entering **SETTINGS**.
 
-*NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on or memory clear, captures are shortened to what has been recorded since.
+*NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
 
 ### KNOBS
 Knob parameterisation differs per mode and pages. Please see knob layout descriptions in the relevant sections. 
@@ -93,7 +89,7 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 <img src="https://github.com/user-attachments/assets/4c8648b5-247e-4b5d-97b9-dd3d2ba2a4b4" width="700">
 </p>
 
-*Figure 4:* The E-mu Emulator II (1985).
+*Figure 2:* The E-mu Emulator II (1985).
 
 #### Main Controls (SW1=A/B)
 
@@ -103,9 +99,10 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 | **K2** | PITCH | Grain pitch (see below). | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below) for regions above 3v.|
 | **K3** | RETENTION | Capture decimation and metrical duration (see [Retention and Strata](#retention-and-strata) below). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | DENSITY | Grain overlap (see below). | Centre=maximum overlap; full CCW=minimum isochronous; full CW=minimum random.|
-| **K5** | LENGTH | Grain length. | full CCW=50ms,full CW=500ms |
+| **K5** | LENGTH | Grain length. | full CCW=20ms,full CW=2s |
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | SPRAY | Bipolar scatter of grains (see below). | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
+| **FSU+K6** | POSITION | Grain read position behind now. | CW=now, CCW=furthest back.|
 
 #### Alt Controls (SW1=C)
 
@@ -113,10 +110,11 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
 | **K2** | DETUNE | Per-grain pitch deviation. | Centre=off. CCW=continuous spread up to ±12 semitones; CW=discrete interval sets.|
+| **K3** | RETENTION | Capture decimation and metrical duration (see [Retention and Strata](#retention-and-strata) below). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | SWING / HUMANISE | Grain timing. | CCW of centre=swing; CW of centre=random lateness.|
 | **K5** | WINDOW | Grain envelope shape. | Centre=Hann; CCW morphs to exp; CW morphs to reverse exp.|
 | **K6** | REVERSE | Proportion of grains played backwards. | CCW=all forward, CW=all reverse.|
-| **K7** | SPACE | Dattorro allpass diffusion with tank reverb. | CCW to centre=dry to full diffusion; centre to CW=diffusion full with tank decay 1–9 s.|
+| **K7** | SPACE | Dattorro allpass diffusion with tank reverb. | CCW=dry; CCW to CW=tank decay 1–10 s; centre to CW=diffusion to full.|
 
 #### **K4**: DENSITY 
 * Sets the number and distribution of overlapping grains.
@@ -146,11 +144,11 @@ Numbered **1** to **4**, left to right.
 | **LED1** | Retention. 8 colours representing strata (as below); continuous blends between colours.|
 | **LED2** | Pitch. 🟢 Unison=Green; ⚪ Octaves=White; 🟠 +5th=Orange; 🔵 −5th=Dark blue; Otherwise dims toward unison.|
 | **LED3** | Speed and direction, plus density flashing (see above).|
-| **LED4** | Capture. 🔵 Engaged=Blue; 🟢 Scatter (off)=Green (i.e., **K7**=0.5 (Main Controls, no capture).|
+| **LED4** | Capture. 🔵 Engaged=Blue, rising to cyan across each pass of the loop (white at the loop seam); 🟢 Scatter (off)=Green (i.e., **K7**=0.5 (Main Controls, no capture).|
 
 **LED3**:
 
-* 🔴 **0x**: Flashing red.
+* 🔴 **0x**: Red.
 * 🟢 **±1x**: Green.
 * ⚪ **±0.5x and ±2x**: White.
 * 🔵 🟠 **Otherwise**: Blue forwards, orange reverse.
@@ -173,12 +171,14 @@ Numbered **1** to **4**, left to right.
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
-| **K2** | PITCH | Pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below) for regions above 3v.|
+| **K2** | PITCH | Pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v), +24 semitones (0.8, 4v). Refer to [K2 Zones](#k2-zones) below) for regions above 4v.|
 | **K3** | RETENTION | Decimation, metrical duration and cassette type. See [Retention and Strata](#retention-and-strata). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | ECHO | Tape echo linked to K5 drum size. | CCW=off, CW=full effect.|
 | **K5** | DRUM SIZE | Eltro drum size (relative to BPM if synced). | CCW=1/64 note, CW=1 bar.|
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | K-FIELD DEPTH | Modulation depth. | CCW=off, CW=full effect.|
+| **FSU+K6** | POSITION | Tape read position behind the transport. | CW=now, CCW=the oldest audio the stratum holds.|
+| **FSU+K2** | NOISE | Tape hiss and modulation noise. | CCW=off, CW=full.|
 
 #### Alt Controls (SW1=C)
 
@@ -186,8 +186,10 @@ Numbered **1** to **4**, left to right.
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
 | **K2** | DRIVE | Input level into tape saturation, −12dB to +12dB, centre=unity. | CCW=lower (clean), CW=louder (saturated).|
-| **K4** | WEAR | Wow/flutter and magnetic distortion; disintegration enabled with **SETTINGS K5** = 0. | CCW=no wear; CW=broken medium.|
-| **K5** | SPLICE ANGLE | Tape splice angle. | CCW=20ms; CW=500ms.|
+| **K3** | RETENTION | Decimation, metrical duration and cassette type. See [Retention and Strata](#retention-and-strata). | Discrete or continuous, per **SETTINGS K1**.|
+| **K4** | WEAR | Wow/flutter and magnetic distortion; disintegration enabled with **SETTINGS K6** = 0. | CCW=no wear; CW=broken medium.|
+| **K5** | SPLICE ANGLE | Tape splice angle. | CCW=20ms; CW=500ms (1 beat at 120 BPM).|
+| **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | K-FIELD RATE | Modulation rate. | CCW=slow, CW=fast.|
 
 
@@ -200,7 +202,7 @@ Numbered **1** to **4**, left to right.
 | **LED1** | Retention. 8 colours representing strata (as below); continuous blends between colours.|
 | **LED2** | Pitch. 🟢 Unison=Green; ⚪ Octaves=White; 🟠 +5th=Orange; 🔵 −5th=Dark blue; Otherwise dims toward unison.|
 | **LED3** | Speed and direction.| 
-| **LED4** | Capture. 🔵 Blue when engaged.|
+| **LED4** | Capture. 🔵 Blue when engaged, rising to cyan across each pass of the loop (white at the loop seam); 🟠 flashing orange while waiting for the next beat.|
 
 ---
 
@@ -264,7 +266,7 @@ Coarser strata reach further back in time, so at a given speed the same phrase g
 
 ## SETTINGS
 
-Parameters affecting module behaviour. Enter with **FSU-hold (3 sec)** and **SW1=B**, or **FSU** held at boot.
+Parameters affecting module behaviour. Enter with **FSU-hold (10 sec)**, or **FSU** held at boot.
 
 *NB*: Avoid CV input modulation while entering, using or exiting.
 
@@ -276,10 +278,12 @@ On entry to **SETTINGS**, LEDs indicates the firmware version.
 
 | VERSION | LED DISPLAY | MANUAL |
 |---|---|---|
-| v1.1 (current) | 🔴🔴⚫⚫ | [v1.1 Manual][manual-v1.1] |
+| v1.2 (current) | 🔴🔴🔴⚫ | [v1.2 Manual][manual-v1.2] |
+| v1.1 | 🔴🔴⚫⚫ | [v1.1 Manual][manual-v1.1] |
 | v1.0 | 🔴⚫⚫⚫ | [v1.0 Manual][manual-v1.0] |
 
-[manual-v1.1]: https://github.com/jhockman/the-archivist/
+[manual-v1.2]: https://github.com/jhockman/the-archivist/
+[manual-v1.1]: https://github.com/jhockman/the-archivist/tree/v1.1
 [manual-v1.0]: https://github.com/jhockman/the-archivist/tree/v1.0
 
 Adjusting any knob overtakes the firmware indicator, and LEDs indicate the following:
@@ -301,7 +305,7 @@ Adjusting any knob overtakes the firmware indicator, and LEDs indicate the follo
 | **K6** | TAPE: DISINTEGRATION | Medium wear over time. | On | 0 = On; 1 = Off.|
 | **K7** | TAPE: RHYTHM | Rhythm derived from drum size at highest stratum is inherited by others. | Fixed | 0 = Fixed; 1 = Scaled (rhythm is stretched to duration of lower strata).|
 
-**K2**, **K3**, and **K4** are discrete options. **K1**, **K5**, **K6**, and **K7** are continuous. 
+**K1**, **K4**, **K5**, **K6**, and **K7** are discrete options. **K2** and **K3** are continuous. 
 
 Exit **SETTINGS** with **FSU-hold (3 sec)**. Settings persist across reboot and reflash. On exit, **SW1** position determines save.
 
@@ -334,7 +338,7 @@ Exit **SETTINGS** with **FSU-hold (3 sec)**. Settings persist across reboot and 
 
 #### DISINTEGRATION
 
-* With default setting for disintegration (**K5**=0) and **Alt K4** > 0, captured audio is continually degraded through emulated medium destruction (e.g., wow/flutter, magnetic distortion). Higher **Alt K4** settings result in worse starting degradation and faster disintegration rates (from 5–15 minutes). 
+* With default setting for disintegration (**SETTINGS K6**=0) and **Alt K4** > 0, captured audio is continually degraded through emulated medium destruction (e.g., wow/flutter, magnetic distortion). Higher **Alt K4** settings result in worse starting degradation and faster disintegration rates (from 5–20 minutes). 
 
 ---
 
