@@ -132,6 +132,7 @@ footer.band{padding-block:28px 40px;border-top:1px solid var(--rule);font:500 13
 <footer class="band"><div class="in">THE ARCHIVIST · DETUNED TRANSMISSIONS</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script data-goatcounter="https://archivist.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 <script>
 {
 const SOURCE = () => fetch('README.md', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
@@ -350,6 +351,10 @@ function jump() {
   root.style.scrollBehavior = '';
 }
 
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href$="the-archivist.bin"]');
+  if (a && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'download-the-archivist.bin', title: 'the-archivist.bin', event: true});
+});
 draw();
 let got = null;
 SOURCE().then(t => { got = t; render(t); }).catch(() => {
