@@ -23,14 +23,15 @@ nav{position:relative;display:flex;align-items:center;gap:18px;height:var(--bar)
 nav::-webkit-scrollbar{display:none}
 nav a{color:var(--mute);flex:none}nav a:hover{color:var(--bone);text-decoration:none}
 nav a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--range);text-decoration-thickness:2px;text-underline-offset:7px}
-.head{display:flex;flex-wrap:wrap;align-items:center;gap:.42em;font-size:clamp(26px,6vw,60px);margin:26px 0 18px}
-.mark{height:.97em;width:auto;flex:none;opacity:.95}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.42em;font-size:clamp(26px,6vw,60px);margin:26px 0 18px}
+.mark{height:.86em;width:auto;flex:none;opacity:.95;transform:translateY(.061em)}
+.head .dl{align-self:center}
 .dl{margin-left:auto;display:inline-flex;align-items:center;gap:10px;font:500 14px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--bone);background:var(--lit);border:1px solid var(--lit);border-radius:4px;padding:12px 16px;min-height:44px;white-space:nowrap}
 .dl:hover{text-decoration:none;filter:brightness(1.18)}
 .dl:focus-visible{outline:2px solid var(--range);outline-offset:2px}
 .dl svg{width:15px;height:15px;flex:none}
 .dl .v{color:var(--range)}.dl .v:empty{display:none}
-h1{font:700 1em/1.02 Cinzel,Georgia,serif;color:var(--bone);letter-spacing:.05em;margin:0;transform:translateY(.06em)}
+h1{font:700 1em/1.02 Cinzel,Georgia,serif;color:var(--bone);letter-spacing:.05em;text-transform:uppercase;margin:0}
 .flood{display:block;width:min(700px,100%);height:auto;aspect-ratio:auto 1588/1447;margin:0 0 22px}
 #intro{max-width:760px}
 #intro p{margin:0 0 1em}
@@ -88,6 +89,8 @@ main.band{padding-block:8px 72px;border-top:1px solid var(--rule)}
 footer.band{padding-block:28px 40px;border-top:1px solid var(--rule);font:500 13px/1.5 "Geist Mono",ui-monospace,monospace;color:var(--mute)}
 @media(max-width:1180px){.dl{margin-left:0}}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.panelbox{position:static;max-width:460px}}
+@media(max-width:350px){.dl{font-size:12px;letter-spacing:.04em;padding:11px 12px;gap:8px}}
+@media(max-width:335px){.head{font-size:24px}}
 @media(max-width:600px){.news .shots{grid-template-columns:minmax(0,1fr);max-width:460px}#doc table{font-size:13px}#doc th,#doc td{padding:8px 8px}.row{grid-template-columns:60px minmax(0,1fr)}}
 </style>
 </head>
