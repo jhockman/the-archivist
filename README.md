@@ -15,11 +15,11 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 ---
 ## NEWS
 
-**24.12.2026** The Archivist VST coming soon!
+**24.12.2026** The Archivist plugin coming soon!
 
 <p align="left">
-  <img src="images/the-archivist-grains.png" width="345" height="383" alt="The Archivist VST: GRAINS">
-  <img src="images/the-archivist-tape.png" width="345" height="385" alt="The Archivist VST: TAPE">
+  <img src="images/the-archivist-grains.png" width="345" height="383" alt="The Archivist plugin: GRAINS">
+  <img src="images/the-archivist-tape.png" width="345" height="385" alt="The Archivist plugin: TAPE">
 </p>
 
 ---
