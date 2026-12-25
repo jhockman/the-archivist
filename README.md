@@ -15,7 +15,7 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 ---
 ## NEWS
 
-The Archivist VST coming soon!
+**24.12.2026** The Archivist VST coming soon!
 
 <p align="left">
   <img src="images/the-archivist-grains.png" width="345" height="383" alt="The Archivist VST: GRAINS">
