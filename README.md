@@ -40,7 +40,7 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 
 ## INSTALL
 
-1. Download [`the-archivist.bin`](https://jhockman.github.io/the-archivist/the-archivist.bin) from the repository.
+1. Download [`the-archivist.bin`](https://jhockman.github.io/the-archivist/the-archivist.bin) from this page.
 2. Put Versio into DFU mode (see the NE Versio firmware wizard for instructions).
 3. Load the `.bin` using either the NE Versio firmware wizard on the [NE Versio page](https://noiseengineering.us/pages/world-of-versio/) or the [Electrosmith Daisy Bootloader page](https://flash.daisy.audio/).
 
