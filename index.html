@@ -34,7 +34,8 @@ nav a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-
 h1{font:700 1em/1.02 Cinzel,Georgia,serif;color:var(--bone);letter-spacing:.05em;text-transform:uppercase;margin:0}
 .floodbox{position:relative;width:min(700px,100%);margin:0 0 22px}
 .flood{display:block;width:100%;height:auto;aspect-ratio:auto 1588/1447}
-.credit{position:absolute;top:8px;bottom:8px;right:6px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 11px/1.25 Geist,"Helvetica Neue",Arial,sans-serif;color:#8f8b82;letter-spacing:.01em}
+.credit{position:absolute;left:86%;right:0;top:2.2%;bottom:3%;display:flex;justify-content:center}
+.credit span{writing-mode:vertical-rl;transform:rotate(180deg);text-align:end;height:100%;font:400 11px/1.25 Geist,"Helvetica Neue",Arial,sans-serif;color:#8f8b82;letter-spacing:.01em}
 .credit:empty{display:none}
 #intro{max-width:760px}
 #intro p{margin:0 0 1em}
@@ -283,7 +284,7 @@ function render(raw) {
   const top = raw.match(/^# [^\n]*\n+<p[^>]*>\s*<img[^>]*src="([^"]+)"[^>]*>\s*<\/p>\n+(?:<sub>([\s\S]*?)<\/sub>\n+)?/);
   if (top) {
     document.getElementById('flood').src = top[1];
-    document.getElementById('credit').innerHTML = top[2] || '';
+    document.getElementById('credit').innerHTML = top[2] ? '<span>' + top[2] + '</span>' : '';
     document.getElementById('floodbox').hidden = false;
   }
   const MD = (top ? raw.slice(top[0].length) : raw.replace(/^# [^\n]*\n+/, ''))
