@@ -80,11 +80,9 @@ While captured, monitor follows the input so disengaging capture and re-enabling
 | GESTURE | MODE | DESCRIPTION |
 |---|---|---|
 | **Tap** | **SW1=A/B/C** | Capture. |
-| **Hold + K6** | **SW1=A/B/C** | Position: read position behind now (CW=now, CCW=furthest back).|
-| **Hold + K2** | **SW1=A/B/C** | Noise (**TAPE**): tape hiss and modulation noise (CCW=off, CW=full).|
 | **Hold 10sec** | **SW1=A/B/C** | Enter **SETTINGS** page.|
 
-**FSU Button** operation is equivalent in both modes, except **Hold + K2** (**TAPE** only). With a clock at the **FSU CV INPUT**, **TAPE** captures on the next beat. Captures are cleared upon mode switch or entering **SETTINGS**.
+**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT**, **TAPE** captures on the next beat. Captures are cleared upon mode switch or entering **SETTINGS**.
 
 *NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
 
@@ -108,9 +106,9 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
-| **K2** | PITCH | Grain pitch (see below). | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below) for regions above 3v.|
+| **K2** | PITCH | Grain pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below) for regions above 3v.|
 | **K3** | RETENTION | Capture decimation and metrical duration (see [Retention and Strata](#retention-and-strata) below). | Discrete or continuous, per **SETTINGS K1**.|
-| **K4** | DENSITY | Grain overlap (see below). | Centre=maximum overlap; full CCW=minimum isochronous; full CW=minimum random.|
+| **K4** | DENSITY | Grain overlap. | Centre=maximum overlap; full CCW=minimum isochronous; full CW=minimum random.|
 | **K5** | LENGTH | Grain length. | full CCW=20ms,full CW=2s |
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | SPRAY | Bipolar scatter of grains (see below). | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
@@ -126,7 +124,7 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 | **K4** | SWING / HUMANISE | Grain timing. | CCW of centre=swing; CW of centre=random lateness.|
 | **K5** | WINDOW | Grain envelope shape. | Centre=Hann; CCW morphs to exp; CW morphs to reverse exp.|
 | **K6** | REVERSE | Proportion of grains played backwards. | CCW=all forward, CW=all reverse.|
-| **K7** | SPACE | Dattorro allpass diffusion with tank reverb. | CCW=dry; CCW to CW=tank decay 1–10 s; centre to CW=diffusion to full.|
+| **K7** | REVERB | Dattorro allpass diffusion with tank reverb. | CCW=dry; CCW to CW=tank decay 1–10 s; centre to CW=diffusion to full.|
 
 #### **K4**: DENSITY 
 * Sets the number and distribution of overlapping grains.
