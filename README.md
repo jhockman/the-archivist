@@ -61,16 +61,16 @@ SW1 = Top (A/B/C); SW2 = Bottom (X/Y/Z).
 |---|---|---|---|
 | **SW2** | X/Y | **GRAINS** | Granular engine.|
 | **SW2** | Z | **TAPE** | Tape engine.|
-| **SW1** | A/B | Main controls | Main controls for either mode.|
-| **SW1** | C | Alt controls | Alternative controls for either mode.|
+| **SW1** | A/C | Main controls | Main controls for either mode; at **C**, **FSU CV INPUT** triggers capture.|
+| **SW1** | B | Alt controls | Alternative controls for either mode.|
 
-Parameter values are stored upon toggling **SW1** control pages and recalled on passthrough. *NB: starting the module with* **SW1=C** *will snapshot knob positions which are held on change to* **SW1=A**.
+Parameter values are stored upon toggling **SW1** control pages and recalled on passthrough. *NB: starting the module with* **SW1=B** *will snapshot knob positions which are held on change to* **SW1=A/C**; *starting with* **SW1=C**, **FSU CV INPUT** *stays a clock until* **SW1** *is moved.*
 
 ### INPUTS AND OUTPUTS
 | IN/OUT | DESCRIPTION |
 |---|---|
-| **L-IN** | Mono input (left input in **GRAINS**).|
-| **R-IN** | **GRAINS**: right input. **TAPE**: trigger or gate to automate capture.|
+| **L-IN** | Left input (mono input with **R-IN** unpatched).|
+| **R-IN** | Right input. **TAPE** records **L-IN** and **R-IN** summed to mono.|
 | **L/R-OUT** | Stereo output; spread controlled through **SETTINGS K2**.|
 
 While captured, monitor follows the input so disengaging capture and re-enabling captures input (not module output).
@@ -82,7 +82,7 @@ While captured, monitor follows the input so disengaging capture and re-enabling
 | **Tap** | **SW1=A/B/C** | Capture. |
 | **Hold 10sec** | **SW1=A/B/C** | Enter **SETTINGS** page.|
 
-**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT**, **TAPE** captures on the next beat. Captures are cleared upon mode switch or entering **SETTINGS**.
+**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT** (**SW1=A/B**), **TAPE** captures on the next beat. At **SW1=C**, triggers at the **FSU CV INPUT** toggle capture; the last tempo is held and **TAPE** captures without waiting for the beat. Captures are cleared upon mode switch or entering **SETTINGS**.
 
 *NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
 
@@ -101,7 +101,7 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 
 *Figure 2:* The E-mu Emulator II (1985).
 
-#### Main Controls (SW1=A/B)
+#### Main Controls (SW1=A/C)
 
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 | **K7** | SPRAY | Bipolar scatter of grains. | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
 | **FSU+K6** | POSITION | Grain read position behind now. | CW=now, CCW=furthest back.|
 
-#### Alt Controls (SW1=C)
+#### Alt Controls (SW1=B)
 
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
@@ -133,7 +133,7 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 * Anticlockwise settings generate grains at even amplitude and synchronous spacing.
 * Clockwise settings generate grains at random amplitudes and asynchronous spacing.
 * At either extreme setting, one grain is generated per four grain lengths.
-* With trigger or clock signal in **FSU CV INPUT**, **K4** at min or max triggers grains (min = isochronous, max = random).
+* With trigger or clock signal in **FSU CV INPUT** (**SW1=A/B**), **K4** at min or max triggers grains (min = isochronous, max = random).
 
 #### **K7**: SPRAY 
 * Sets deviation of grain read positions from the read head.
@@ -176,7 +176,7 @@ Numbered **1** to **4**, left to right.
 
 *Figure 3:* Eltro Mark II Rate Changer (circa 1960) tape machine. See [Eltro description by Wendy Carlos for more information](https://www.wendycarlos.com/other/Eltro-1967/).
 
-#### Main Controls (SW1=A/B)
+#### Main Controls (SW1=A/C)
 
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Numbered **1** to **4**, left to right.
 | **FSU+K6** | POSITION | Tape read position behind the transport. | CW=now, CCW=the oldest audio the stratum holds.|
 | **FSU+K2** | NOISE | Tape hiss and modulation noise. | CCW=off, CW=full.|
 
-#### Alt Controls (SW1=C)
+#### Alt Controls (SW1=B)
 
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
@@ -257,7 +257,7 @@ Numbered **1** to **4**, left to right.
 | CONTROL | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
 | **K3** | RETENTION | Selects stratum with increasing decimation and context. | Continuous or discrete, per **SETTINGS K1**. Discrete = 8 strata from full CW (48 kHz, 1 bar) to full CCW (3 kHz, 12 bars).|
-| **FSU CV INPUT** | SYNC | Clock source for capture and grain triggers. | Unsynced defaults to 120 BPM.|
+| **FSU CV INPUT** | SYNC | Clock source for capture and grain triggers (**SW1=A/B**). | Unsynced defaults to 120 BPM; held at **SW1=C**.|
 
 | | RATE | CONTEXT | LED1 |
 |---|---|---|---|
@@ -288,9 +288,9 @@ On entry to **SETTINGS**, LEDs indicates the firmware version.
 
 | VERSION | LED DISPLAY | MANUAL |
 |---|---|---|
-| v1.2 (current) | 🔴🔴🔴⚫ | [v1.2 Manual][manual-v1.2] |
+| v1.2.1 (current) | 🔴🔴🔴🔴 | [v1.2.1 Manual][manual-v1.2.1] |
 
-[manual-v1.2]: https://jhockman.github.io/the-archivist/
+[manual-v1.2.1]: https://jhockman.github.io/the-archivist/
 
 Adjusting any knob overtakes the firmware indicator, and LEDs indicate the following:
 

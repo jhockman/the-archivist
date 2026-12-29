@@ -126,7 +126,7 @@ footer.band{padding-block:28px 40px;border-top:1px solid var(--rule);font:500 13
     </div>
     <div class="ctl">
       <h2 id="ctl-title">GRAINS</h2>
-      <p class="where" id="ctl-where">Main Controls (SW1=A/B)</p>
+      <p class="where" id="ctl-where">Main Controls (SW1=A/C)</p>
       <div class="rows" id="rows"></div>
     </div>
   </div>
@@ -166,7 +166,7 @@ function tables(md) {
   const out = {};
   for (const [m, re] of [['grains', /^### MODE 1: GRAINS/m], ['tape', /^### MODE 2: TAPE/m]]) {
     const base = md.search(re);
-    out[m] = {main: after(base, /^#### Main Controls \(SW1=A\/B\)/m), alt: after(base, /^#### Alt Controls \(SW1=C\)/m)};
+    out[m] = {main: after(base, /^#### Main Controls \(SW1=A\/C\)/m), alt: after(base, /^#### Alt Controls \(SW1=B\)/m)};
   }
   return out;
 }
@@ -244,7 +244,7 @@ function draw() {
       <text x="${x}" y="${y - 96}" text-anchor="middle" font-size="28" letter-spacing="2" fill="#8d8a83">${k}</text>
       ${under(x, y + 122, words(nm), on)}</g>`;
   }
-  s += chip(177, 1163, page === 'main' ? 'MAIN' : 'ALT', 3, page === 'main' ? 0 : 2, 'SW1', 'sw1', 'SW1 page');
+  s += chip(177, 1163, page === 'main' ? 'MAIN' : 'ALT', 3, page === 'main' ? 0 : 1, 'SW1', 'sw1', 'SW1 page');
   s += chip(177, 1345, mode === 'grains' ? 'GRAINS' : 'TAPE', 3, mode === 'grains' ? 0 : 2, 'SW2', 'sw2', 'SW2 mode');
   const fo = sel === 'FSU';
   const gest = C[mode].main.filter(r => GEST.test(plain(r.k))).map(r => '+' + plain(r.k).replace(GEST, '') + ' ' + plain(r.name));
@@ -261,7 +261,7 @@ function draw() {
   act(document.getElementById('sw1'), () => setPage(page === 'main' ? 'alt' : 'main'));
   act(document.getElementById('sw2'), () => setMode(mode === 'grains' ? 'tape' : 'grains'));
   document.getElementById('ctl-title').textContent = mode.toUpperCase();
-  document.getElementById('ctl-where').textContent = page === 'main' ? 'Main Controls (SW1=A/B)' : 'Alt Controls (SW1=C)';
+  document.getElementById('ctl-where').textContent = page === 'main' ? 'Main Controls (SW1=A/C)' : 'Alt Controls (SW1=B)';
   document.getElementById('rows').innerHTML = rows.map(r => {
     const k = plain(r.k), dk = GEST.test(k) ? 'FSU' : k;
     return `<div class="row${dk === sel ? ' on' : ''}" data-k="${esc(dk)}"><div class="k">${esc(k)}</div><div class="n">${esc(plain(r.name))}</div><div class="d">${inl(r.desc)}</div><div class="r">${inl(r.range)}</div></div>`;
