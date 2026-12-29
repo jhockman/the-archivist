@@ -17,6 +17,8 @@ Each mode has a specialised sampling engine constructed from tuned misuse of var
 ---
 ## NEWS
 
+**29.12.2026** Firmware v1.2.1: fixed bug with **TAPE** **R-IN** (now stereo); **FSU CV INPUT** capture at **SW1=C**; tighter clock sync.
+
 **24.12.2026** The Archivist plugin coming soon!
 
 <p align="left">
