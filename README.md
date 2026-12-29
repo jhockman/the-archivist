@@ -106,12 +106,12 @@ Knob parameterisation differs per mode and pages. Please see knob layout descrip
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
-| **K2** | PITCH | Grain pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below) for regions above 3v.|
+| **K2** | PITCH | Grain pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v). Refer to [K2 Zones](#k2-zones) below for regions above 3v.|
 | **K3** | RETENTION | Capture decimation and metrical duration (see [Retention and Strata](#retention-and-strata) below). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | DENSITY | Grain overlap. | Centre=maximum overlap; full CCW=minimum isochronous; full CW=minimum random.|
 | **K5** | LENGTH | Grain length. | full CCW=20ms,full CW=2s |
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
-| **K7** | SPRAY | Bipolar scatter of grains (see below). | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
+| **K7** | SPRAY | Bipolar scatter of grains. | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
 | **FSU+K6** | POSITION | Grain read position behind now. | CW=now, CCW=furthest back.|
 
 #### Alt Controls (SW1=C)
@@ -181,7 +181,7 @@ Numbered **1** to **4**, left to right.
 | KNOB | SETTING | DESCRIPTION | RANGE |
 |---|---|---|---|
 | **K1** | MIX | Dry/wet. | CCW=dry input, CW=full effect.|
-| **K2** | PITCH | Pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v), +24 semitones (0.8, 4v). Refer to [K2 Zones](#k2-zones) below) for regions above 4v.|
+| **K2** | PITCH | Pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v), +24 semitones (0.8, 4v). Refer to [K2 Zones](#k2-zones) below for regions above 4v.|
 | **K3** | RETENTION | Decimation, metrical duration and cassette type. See [Retention and Strata](#retention-and-strata). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | ECHO | Tape echo linked to K5 drum size. | CCW=off, CW=full effect.|
 | **K5** | DRUM SIZE | Eltro drum size (relative to BPM if synced). | CCW=1/64 note, CW=1 bar.|
