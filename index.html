@@ -147,7 +147,7 @@ const KN = {K1:[177,552],K5:[870,552],K3:[523,748],K2:[177,960],K6:[870,960],K4:
 const BIP = new Set(['DENSITY','SPEED','SPRAY','DETUNE','SWING / HUMANISE','WINDOW','DRIVE']);
 const GEST = /^FSU\s*\+\s*/;
 let C = {grains: {main: [], alt: []}, tape: {main: [], alt: []}};
-let mode = 'grains', page = 'main', sel = 'K1';
+let mode = 'grains', page = 'main', sel = 'K1', cap = false;   // cap: the FSU button's capture, on or off
 const svg = document.getElementById('panel');
 const doc = document.getElementById('doc');
 
@@ -248,12 +248,13 @@ function draw() {
   s += chip(177, 1345, mode === 'grains' ? 'GRAINS' : 'TAPE', 3, mode === 'grains' ? 0 : 2, 'SW2', 'sw2', 'SW2 mode');
   const fo = sel === 'FSU';
   const gest = C[mode].main.filter(r => GEST.test(plain(r.k))).map(r => '+' + plain(r.k).replace(GEST, '') + ' ' + plain(r.name));
-  s += `<g class="hit" data-k="FSU" tabindex="0" role="button" aria-label="FSU">
-    <circle cx="523" cy="1387" r="50" fill="#0c0e10" stroke="${fo ? '#aab7e4' : '#2c3036'}" stroke-width="${fo ? 4 : 2.2}"/>
-    <text x="523" y="1396" text-anchor="middle" font-size="26" letter-spacing="2" fill="#8d8a83">FSU</text>
+  s += `<g class="hit" data-k="FSU" tabindex="0" role="button" aria-label="FSU capture" aria-pressed="${cap}">
+    <circle cx="523" cy="1387" r="50" fill="${cap ? '#5d80f2' : '#0c0e10'}" stroke="${fo ? '#aab7e4' : '#2c3036'}" stroke-width="${fo ? 4 : 2.2}"/>
+    <text x="523" y="1396" text-anchor="middle" font-size="26" letter-spacing="2" fill="${cap ? '#ece9df' : '#8d8a83'}">FSU</text>
     ${under(523, 1490, ['CAPTURE'], fo)}${gest.map((g, i) => `<text x="523" y="${1530 + i * 36}" text-anchor="middle" font-size="27" letter-spacing="1.6" fill="${fo ? '#aab7e4' : '#a6a399'}">${esc(g)}</text>`).join('')}</g>`;
   svg.innerHTML = s;
   svg.querySelectorAll('[data-k]').forEach(g => act(g, () => {
+    if (g.dataset.k === 'FSU') cap = !cap;   // the button captures and releases, as on the module
     sel = g.dataset.k; draw();
     const r = document.querySelector('.row.on');
     if (r && innerWidth < 861) r.scrollIntoView({block: 'nearest'});
@@ -272,7 +273,7 @@ function draw() {
   document.getElementById('b-main').setAttribute('aria-pressed', page === 'main');
   document.getElementById('b-alt').setAttribute('aria-pressed', page === 'alt');
 }
-function setMode(m) { mode = m; draw(); }
+function setMode(m) { if (m !== mode) cap = false; mode = m; draw(); }   // a mode switch clears the capture
 function setPage(p) { page = p; draw(); }
 document.getElementById('b-grains').onclick = () => setMode('grains');
 document.getElementById('b-tape').onclick = () => setMode('tape');
