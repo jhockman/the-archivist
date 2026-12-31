@@ -84,7 +84,7 @@ While captured, monitor follows the input so disengaging capture and re-enabling
 | **Tap** | **SW1=A/B/C** | Capture. |
 | **Hold 10sec** | **SW1=A/B/C** | Enter **SETTINGS** page.|
 
-**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT** (**SW1=A/B**), **TAPE** captures on the next beat. At **SW1=C**, triggers at the **FSU CV INPUT** toggle capture; the last tempo is held and **TAPE** captures without waiting for the beat. Captures are cleared upon mode switch or entering **SETTINGS**.
+**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT** (**SW1=A/B**), **TAPE** captures on the next beat. At **SW1=C**, triggers at the **FSU CV INPUT** toggle capture; the last tempo is held. Captures are cleared upon mode switch or entering **SETTINGS**.
 
 *NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
 
