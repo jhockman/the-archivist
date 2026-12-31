@@ -114,7 +114,7 @@ Knob parameterisation differs per mode and pages. See the knob layout descriptio
 | **K5** | LENGTH | Grain length. | full CCW=20ms,full CW=2s |
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | SPRAY | Bipolar scatter of grains. | Centre=off (**LED4** green); CW=granular reverb ; CCW=scatter.|
-| **FSU+K6** | POSITION | Grain read position behind now. | CW=now, CCW=furthest back.|
+| **FSU+K6** | POSITION | Grain read delay. | CW=present, CCW=furthest back.|
 
 #### Alt Controls (SW1=B)
 
@@ -189,7 +189,7 @@ Numbered **1** to **4**, left to right.
 | **K5** | DRUM SIZE | Eltro drum size (relative to BPM if synced). | CCW=1/64 note, CW=1 bar.|
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | K-FIELD DEPTH | Modulation depth. | CCW=off, CW=full effect.|
-| **FSU+K6** | POSITION | Tape read position behind the transport. | CW=now, CCW=the oldest audio the stratum holds.|
+| **FSU+K6** | POSITION | Tape read delay. | CW=present, CCW=the oldest audio the stratum holds.|
 | **FSU+K2** | NOISE | Tape hiss and modulation noise. | CCW=off, CW=full.|
 
 #### Alt Controls (SW1=B)
