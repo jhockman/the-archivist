@@ -186,7 +186,7 @@ Numbered **1** to **4**, left to right.
 | **K2** | PITCH | Pitch. | Full CCW=−24 semitones (0v), unison (0.4, 2v), +12 semitones (0.6, 3v), +24 semitones (0.8, 4v). Refer to [K2 Zones](#k2-zones) below for regions above 4v.|
 | **K3** | RETENTION | Decimation, metrical duration and cassette type. See [Retention and Strata](#retention-and-strata). | Discrete or continuous, per **SETTINGS K1**.|
 | **K4** | ECHO | Tape echo linked to K5 drum size. | CCW=off, CW=full effect.|
-| **K5** | DRUM SIZE | Eltro drum size (relative to BPM if synced). | CCW=1/64 note, CW=1 bar.|
+| **K5** | DRUM SIZE | Eltro drum radius and head contact duration (relative to BPM if synced). | CCW=1/64 note, CW=1 bar.|
 | **K6** | SPEED | Speed and direction of playback. | Continuous; centre=0x, full CCW=−2x, full CW=+2x (detents at ±0.5x, ±1x and ±2x).|
 | **K7** | K-FIELD DEPTH | Modulation depth. | CCW=off, CW=full effect.|
 | **FSU+K6** | POSITION | Tape read delay. | CW=present, CCW=the oldest audio the stratum holds.|
