@@ -282,7 +282,7 @@ Parameters affecting module behaviour. Enter with **FSU-hold (10 sec)**, or **FS
 
 *NB*: Avoid CV input modulation while entering, using or exiting.
 
-### SETTINGS LEDs
+### LEDs
 
 #### FIRMWARE VERSION ####
 
