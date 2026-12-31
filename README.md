@@ -89,7 +89,7 @@ While captured, monitor follows the input so disengaging capture and re-enabling
 *NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
 
 ### KNOBS
-Knob parameterisation differs per mode and pages. Please see knob layout descriptions in the relevant sections. 
+Knob parameterisation differs per mode and pages. See the knob layout descriptions in the relevant sections. 
 
 ## MODES
 
