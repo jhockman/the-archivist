@@ -66,7 +66,7 @@ SW1 = Top (A/B/C); SW2 = Bottom (X/Y/Z).
 | **SW1** | A/C | Main controls | Main controls for either mode; at **C**, **FSU CV INPUT** triggers capture.|
 | **SW1** | B | Alt controls | Alternative controls for either mode.|
 
-Parameter values are stored upon toggling **SW1** control pages and recalled on passthrough. *NB: starting the module with* **SW1=B** *will snapshot knob positions which are held on change to* **SW1=A/C**.
+Parameter values are stored upon toggling **SW1** control pages and recalled when the knob passes the stored value. *NB: after starting with* **SW1=B**, *the main controls are held on change to* **SW1=A/C** *until each knob passes them.*
 
 ### INPUTS AND OUTPUTS
 | IN/OUT | DESCRIPTION |
@@ -75,7 +75,7 @@ Parameter values are stored upon toggling **SW1** control pages and recalled on 
 | **R-IN** | Right input.|
 | **L/R-OUT** | Stereo output; spread controlled through **SETTINGS K2**.|
 
-While captured, monitor follows the input so disengaging capture and re-enabling captures input (not module output).
+Recapture follows input.
 
 ### FSU BUTTON
 
@@ -126,7 +126,7 @@ Knob parameterisation differs per mode and pages. See the knob layout descriptio
 | **K4** | SWING / HUMANISE | Grain timing. | CCW of centre=swing; CW of centre=random lateness.|
 | **K5** | WINDOW | Grain envelope shape. | Centre=Hann; CCW morphs to exp; CW morphs to reverse exp.|
 | **K6** | REVERSE | Proportion of grains played backwards. | CCW=all forward, CW=all reverse.|
-| **K7** | REVERB | Dattorro allpass diffusion with tank reverb. | CCW=dry; CCW to CW=tank decay 1–10 s; centre to CW=diffusion to full.|
+| **K7** | REVERB | Dattorro allpass diffusion with tank reverb. | CCW=dry, CW=full (10 s decay).|
 
 #### **K4**: DENSITY 
 * Sets the number and distribution of overlapping grains.
@@ -156,7 +156,7 @@ Numbered **1** to **4**, left to right.
 | **LED1** | Retention. 8 colours representing strata (as below); continuous blends between colours.|
 | **LED2** | Pitch. 🟢 Unison=Green; ⚪ Octaves=White; 🟠 +5th=Orange; 🔵 −5th=Dark blue; Otherwise dims toward unison.|
 | **LED3** | Speed and direction, plus density flashing (see above).|
-| **LED4** | Capture. 🔵 Engaged=Blue, rising to cyan across each pass of the loop (white at the loop seam); 🟢 Scatter (off)=Green (i.e., **K7**=0.5 (Main Controls, no capture).|
+| **LED4** | Capture. 🔵 Engaged=Blue, rising to cyan across each pass of the loop (white at the loop seam); 🟢 **K7** at centre (spray off)=Green.|
 
 **LED3**:
 
@@ -220,7 +220,7 @@ Numbered **1** to **4**, left to right.
 
 ## K2 ZONES
 
-**K2** is 1v/oct. Above the pitch control (0-3v) it enters further zones, at the same voltages in both modes. Entering a zone restarts.
+**K2** is 1v/oct. Above the pitch control (0-3v) it enters further zones, at the same voltages in both modes.
 
 | K2 | GRAINS | TAPE |
 |---|---|---|
@@ -286,7 +286,7 @@ Parameters affecting module behaviour. Enter with **FSU-hold (10 sec)**, or **FS
 
 #### FIRMWARE VERSION ####
 
-On entry to **SETTINGS**, LEDs indicates the firmware version.
+Firmware version is displayed upon entering **SETTINGS**.
 
 | VERSION | LED DISPLAY | MANUAL |
 |---|---|---|
@@ -294,7 +294,7 @@ On entry to **SETTINGS**, LEDs indicates the firmware version.
 
 [manual-v1.2.1]: https://jhockman.github.io/the-archivist/firmware/
 
-Adjusting any knob overtakes the firmware indicator, and LEDs indicate the following:
+LEDs indicate the following:
 
 | LED | DESCRIPTION |
 |---|---|
