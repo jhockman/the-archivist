@@ -84,9 +84,9 @@ Recapture follows input.
 | **Tap** | **SW1=A/B/C** | Capture. |
 | **Hold 10sec** | **SW1=A/B/C** | Enter **SETTINGS** page.|
 
-**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. With a clock at the **FSU CV INPUT**, **TAPE** captures on the next beat. At **SW1=C**, triggers at the **FSU CV INPUT** toggle capture. Captures are cleared upon mode switch or entering **SETTINGS**.
+**FSU Button** operation is equivalent in both modes; **FSU+Kx** has extra commands at **SW1=A/B/C**, described under the relevant modes. At **SW1=C**, triggers at the **FSU CV INPUT** toggle capture. Captures are cleared upon mode switch or entering **SETTINGS**.
 
-*NB*: While the device is continually recording, a capture takes the stratum’s full length back from the moment you hit the FSU button. If a capture is made before the played material can fill the durations of the longer strata, then it will result in silence (or earlier material) in these strata. After power on, captures are shortened to what has been recorded since.
+*NB*: A capture takes the stratum’s full length back from the moment you hit the FSU button; longer strata may contain silence (or earlier material) if not yet filled.
 
 ### KNOBS
 Knob parameterisation differs per mode and pages. See the knob layout descriptions in the relevant sections. 
@@ -245,9 +245,9 @@ Numbered **1** to **4**, left to right.
 ### SEQUENCE
 
 * 12 seeded patterns (n=[0,11]), addressed at (4+n/12)v.
-* Seed fixes notes and durations. Loop lengths not all set to bar lengths.
+* Seed fixes notes and durations.
 * Seeds: **1–3** return to same note, **4–6** end on fifths, **7–9** three-note cells, and **10–12** fractured.
-* Patterns vary on repetition and revert; leaving and re-entering restores original.
+* Patterns vary on repetition.
 * Ornaments (e.g., slides, bends, reversed steps).
 * Clock signal at **FSU CV INPUT** syncs sequence; unclocked one step unit = 250 ms.
 * **LED2** indicates sequence zone as ⚪ grey; notes indicated with dark led.
